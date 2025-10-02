@@ -22,7 +22,7 @@ public class EmployeeApp {
                 try {
                     choice = Integer.parseInt(choiceInput);
                 } catch (NumberFormatException e) {
-                    System.out.println("❌ Invalid choice! Enter a number.");
+                    System.out.println(" Invalid choice! Enter a number.");
                     continue;
                 }
 
@@ -32,7 +32,7 @@ public class EmployeeApp {
                     case 3 -> updateEmployee(con, sc);
                     case 4 -> deleteEmployee(con, sc);
                     case 5 -> System.out.println("Exiting...");
-                    default -> System.out.println("❌ Invalid choice!");
+                    default -> System.out.println(" Invalid choice!");
                 }
             } while (choice != 5);
 
@@ -56,7 +56,7 @@ public class EmployeeApp {
             try {
                 salary = Double.parseDouble(sc.nextLine());
             } catch (NumberFormatException e) {
-                System.out.println("❌ Invalid salary! Please enter a number.");
+                System.out.println(" Invalid salary! Please enter a number.");
                 return;
             }
 
@@ -65,7 +65,7 @@ public class EmployeeApp {
             pst.setDouble(3, salary);
             pst.executeUpdate();
 
-            System.out.println("✅ Employee Added Successfully!");
+            System.out.println(" Employee Added Successfully!");
         }
     }
 
@@ -92,7 +92,7 @@ public class EmployeeApp {
             try {
                 id = Integer.parseInt(sc.nextLine());
             } catch (NumberFormatException e) {
-                System.out.println("❌ Invalid ID! Enter a number.");
+                System.out.println(" Invalid ID! Enter a number.");
                 return;
             }
 
@@ -107,7 +107,7 @@ public class EmployeeApp {
             try {
                 salary = Double.parseDouble(sc.nextLine());
             } catch (NumberFormatException e) {
-                System.out.println("❌ Invalid salary! Please enter a number.");
+                System.out.println(" Invalid salary! Please enter a number.");
                 return;
             }
 
@@ -117,8 +117,8 @@ public class EmployeeApp {
             pst.setInt(4, id);
 
             int rows = pst.executeUpdate();
-            if (rows > 0) System.out.println("✅ Employee Updated Successfully!");
-            else System.out.println("❌ Employee Not Found!");
+            if (rows > 0) System.out.println(" Employee Updated Successfully!");
+            else System.out.println(" Employee Not Found!");
         }
     }
 
@@ -131,14 +131,15 @@ public class EmployeeApp {
             try {
                 id = Integer.parseInt(sc.nextLine());
             } catch (NumberFormatException e) {
-                System.out.println("❌ Invalid ID! Enter a number.");
+                System.out.println(" Invalid ID! Enter a number.");
                 return;
             }
 
             pst.setInt(1, id);
             int rows = pst.executeUpdate();
             if (rows > 0) System.out.println("✅ Employee Deleted Successfully!");
-            else System.out.println("❌ Employee Not Found!");
+            else System.out.println(" Employee Not Found!");
         }
     }
+
 }
