@@ -137,9 +137,10 @@ public class EmployeeApp {
 
             pst.setInt(1, id);
             int rows = pst.executeUpdate();
-            if (rows > 0) System.out.println("✅ Employee Deleted Successfully!");
+            if (rows > 0) System.out.println(" Employee Deleted Successfully!");
             else System.out.println(" Employee Not Found!");
         }
     }
 
 }
+
